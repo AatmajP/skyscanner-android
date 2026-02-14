@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Flight Itinerary Screen
+    Place this file at: app/src/main/res/layout/activity_main.xml
+    Uses Skyscanner Backpack Android components: BpkText, BpkCardView
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bpkBackgroundColor"
+    android:padding="@dimen/bpkSpacingBase"
+    tools:context=".MainActivity">
+
+    <!-- ======================== -->
+    <!-- Screen Title             -->
+    <!-- ======================== -->
+    <net.skyscanner.backpack.text.BpkText
+        android:id="@+id/tvScreenTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Flight Itinerary"
+        android:textColor="@color/bpkTextPrimaryColor"
+        app:textStyle="heading3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="@dimen/bpkSpacingLg" />
+
+    <!-- ======================== -->
+    <!-- Flight Info Card         -->
+    <!-- ======================== -->
+    <net.skyscanner.backpack.card.BpkCardView
+        android:id="@+id/cardFlightInfo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:cornerStyle="small"
+        app:layout_constraintTop_toBottomOf="@id/tvScreenTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/bpkSpacingMd">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/bpkSpacingBase">
+
+            <!-- Flight Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvFlightLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flight Number"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <!-- Flight Number Value -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvFlightNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SK 1234"
+                android:textColor="@color/bpkTextPrimaryColor"
+                app:textStyle="heading4"
+                app:layout_constraintTop_toBottomOf="@id/tvFlightLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Airline Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvAirlineLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Airline"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Airline Name -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvAirlineName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Skyscanner Air"
+                android:textColor="@color/bpkTextPrimaryColor"
+                app:textStyle="heading5"
+                app:layout_constraintTop_toBottomOf="@id/tvAirlineLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Status Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvStatusLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toBottomOf="@id/tvFlightNumber"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingMd" />
+
+            <!-- Status Value -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvStatusValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="On Time"
+                android:textColor="@color/bpkMonteverde"
+                app:textStyle="label1"
+                app:layout_constraintTop_toBottomOf="@id/tvStatusLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Date Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDateLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Date"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toBottomOf="@id/tvAirlineName"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingMd" />
+
+            <!-- Date Value -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDateValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="14 Feb 2026"
+                android:textColor="@color/bpkTextPrimaryColor"
+                app:textStyle="label1"
+                app:layout_constraintTop_toBottomOf="@id/tvDateLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </net.skyscanner.backpack.card.BpkCardView>
+
+    <!-- ======================== -->
+    <!-- Departure Card           -->
+    <!-- ======================== -->
+    <net.skyscanner.backpack.card.BpkCardView
+        android:id="@+id/cardDeparture"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:cornerStyle="small"
+        app:layout_constraintTop_toBottomOf="@id/cardFlightInfo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/bpkSpacingMd">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/bpkSpacingBase">
+
+            <!-- Departure Header -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDepartureHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Departure"
+                android:textColor="@color/bpkCoreAccentColor"
+                app:textStyle="heading5"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Divider -->
+            <View
+                android:id="@+id/departureDivider"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="@color/bpkLineColor"
+                android:layout_marginTop="@dimen/bpkSpacingSm"
+                app:layout_constraintTop_toBottomOf="@id/tvDepartureHeader"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Airport Code Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDepartureCodeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Airport"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toBottomOf="@id/departureDivider"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingMd" />
+
+            <!-- Airport Code (large, prominent) -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDepartureCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DEL"
+                android:textColor="@color/bpkTextPrimaryColor"
+                app:textStyle="heading2"
+                app:layout_constraintTop_toBottomOf="@id/tvDepartureCodeLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Airport Full Name -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDepartureCityName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Indira Gandhi International"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="footnote"
+                app:layout_constraintTop_toBottomOf="@id/tvDepartureCode"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Time Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDepartureTimeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Scheduled Time"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toBottomOf="@id/departureDivider"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingMd" />
+
+            <!-- Departure Time -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDepartureTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="06:30"
+                android:textColor="@color/bpkTextPrimaryColor"
+                app:textStyle="heading2"
+                app:layout_constraintTop_toBottomOf="@id/tvDepartureTimeLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Terminal Info -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvDepartureTerminal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Terminal 3, Gate B12"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="footnote"
+                app:layout_constraintTop_toBottomOf="@id/tvDepartureTime"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </net.skyscanner.backpack.card.BpkCardView>
+
+    <!-- ======================== -->
+    <!-- Arrival Card             -->
+    <!-- ======================== -->
+    <net.skyscanner.backpack.card.BpkCardView
+        android:id="@+id/cardArrival"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:cornerStyle="small"
+        app:layout_constraintTop_toBottomOf="@id/cardDeparture"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/bpkSpacingMd">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/bpkSpacingBase">
+
+            <!-- Arrival Header -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvArrivalHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Arrival"
+                android:textColor="@color/bpkCoreAccentColor"
+                app:textStyle="heading5"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Divider -->
+            <View
+                android:id="@+id/arrivalDivider"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="@color/bpkLineColor"
+                android:layout_marginTop="@dimen/bpkSpacingSm"
+                app:layout_constraintTop_toBottomOf="@id/tvArrivalHeader"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Airport Code Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvArrivalCodeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Airport"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toBottomOf="@id/arrivalDivider"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingMd" />
+
+            <!-- Airport Code (large, prominent) -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvArrivalCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LHR"
+                android:textColor="@color/bpkTextPrimaryColor"
+                app:textStyle="heading2"
+                app:layout_constraintTop_toBottomOf="@id/tvArrivalCodeLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Airport Full Name -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvArrivalCityName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="London Heathrow"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="footnote"
+                app:layout_constraintTop_toBottomOf="@id/tvArrivalCode"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Time Label -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvArrivalTimeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Scheduled Time"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="caption"
+                app:layout_constraintTop_toBottomOf="@id/arrivalDivider"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingMd" />
+
+            <!-- Arrival Time -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvArrivalTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="10:45"
+                android:textColor="@color/bpkTextPrimaryColor"
+                app:textStyle="heading2"
+                app:layout_constraintTop_toBottomOf="@id/tvArrivalTimeLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+            <!-- Terminal Info -->
+            <net.skyscanner.backpack.text.BpkText
+                android:id="@+id/tvArrivalTerminal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Terminal 5, Gate A7"
+                android:textColor="@color/bpkTextSecondaryColor"
+                app:textStyle="footnote"
+                app:layout_constraintTop_toBottomOf="@id/tvArrivalTime"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </net.skyscanner.backpack.card.BpkCardView>
+
+    <!-- ======================== -->
+    <!-- Duration / Footer Info   -->
+    <!-- ======================== -->
+    <net.skyscanner.backpack.text.BpkText
+        android:id="@+id/tvDurationLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total Duration"
+        android:textColor="@color/bpkTextSecondaryColor"
+        app:textStyle="caption"
+        app:layout_constraintTop_toBottomOf="@id/cardArrival"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/bpkSpacingLg" />
+
+    <net.skyscanner.backpack.text.BpkText
+        android:id="@+id/tvDurationValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="8h 45m  •  Non-stop"
+        android:textColor="@color/bpkTextPrimaryColor"
+        app:textStyle="heading5"
+        app:layout_constraintTop_toBottomOf="@id/tvDurationLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/bpkSpacingSm" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
